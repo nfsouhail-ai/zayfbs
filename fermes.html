@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nos Terres – ZayFBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="logozay.png"  alt="ZayFBS Logo"</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link" data-section="accueil">Accueil</a></li>
+        <li><a href="produits.html" class="nav-link" data-section="produits">Nos Produits</a></li>
+        <li><a href="fermes.html" class="nav-link active" data-section="fermes">Nos Terres</a></li>
+        <li><a href="contact.html" class="nav-link" data-section="contact">Contactez-Nous</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="cart-btn" id="cartBtn" aria-label="Voir le panier">
+          🛒
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="section hero-page">
+    <div class="hero-page-content">
+      <div class="hero-badge">🌿 Nos Terres</div>
+      <h1 class="hero-title">Nos Fermes Partenaires</h1>
+      <p class="hero-sub">Découvrez les fermes qui cultivent nos olives avec passion et savoir-faire traditionnel.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════ FERMES ══════════════ -->
+  <!-- ══════════════ FERMES ══════════════ -->
+  <section id="fermes">
+    <div class="farms-inner">
+      <p class="section-subtitle fade-in">Nos Terres</p>
+      <h2 class="section-title fade-in">Nos Fermes Partenaires</h2>
+      <div class="divider fade-in"></div>
+      <div class="farms-grid" id="farmsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CERTIFICATIONS ══════════════ -->
+  <section class="section" id="certifications">
+    <p class="section-subtitle fade-in">Garanties &amp; Labels</p>
+    <h2 class="section-title fade-in">Nos Certifications</h2>
+    <div class="divider fade-in"></div>
+    <div class="certs-grid" id="certsGrid"></div>
+  </section>
+
+  <!-- ══════════════ PROCESSUS ══════════════ -->
+  <section id="processus">
+    <div class="process-inner">
+      <p class="section-subtitle fade-in">Du verger à la bouteille</p>
+      <h2 class="section-title fade-in">Notre Processus de Production</h2>
+      <div class="divider fade-in"></div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+ 
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="nav-logo"><img src="logozay.png"  alt="ZayFBS Logo"</div>
+        <div class="footer-slogan">« La nature dans chaque goutte »</div>
+        <div class="footer-loc">📍 Fquih Ben Saleh, Béni Mellal-Khénifra, Maroc</div>
+        <div class="footer-contact">
+          ✉️ <a href="mailto:contact@zayfbs.ma">contact@zayfbs.ma</a>
+          &nbsp;|&nbsp;
+          📞 +212 6XX-XXXXXX
+        </div>
+      </div>
+      <div class="footer-copy">
+        &copy; 2025 ZayFBS.<br>Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="modal-overlay" id="cartModal" role="dialog" aria-modal="true" aria-label="Panier">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2 class="cart-title">🛒 Mon Panier</h2>
+        <button class="close-btn" id="closeCartBtn" aria-label="Fermer le panier">✕</button>
+      </div>
+      <div id="cartContent"></div>
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-total-line">
+          <span>Total</span>
+          <span class="total-amount" id="cartTotal">0 MAD</span>
+        </div>
+        <div class="cart-btns">
+          <button class="btn btn-green" id="checkoutBtn">Passer commande 🎉</button>
+          <button class="btn btn-outline" id="clearCartBtn">Vider le panier 🗑️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

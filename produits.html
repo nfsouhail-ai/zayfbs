@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nos Produits – ZayFBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="logozay.png"  alt="ZayFBS Logo"</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link" data-section="accueil">Accueil</a></li>
+        <li><a href="produits.html" class="nav-link active" data-section="produits">Nos Produits</a></li>
+        <li><a href="fermes.html" class="nav-link" data-section="fermes">Nos Terres</a></li>
+        <li><a href="contact.html" class="nav-link" data-section="contact">Contactez-Nous</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="cart-btn" id="cartBtn" aria-label="Voir le panier">
+          🛒
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section hero-page">
+    <div class="hero-page-content">
+      <div class="hero-badge">🫒 Boutique</div>
+      <h1 class="hero-title">Nos Produits</h1>
+      <p class="hero-sub">Découvrez notre sélection d'huiles d'olive extra vierge, issues des meilleures fermes de Fquih Ben Saleh.</p>
+    </div>
+  </section>
+
+ 
+  <section class="section" id="produits">
+    <div class="products-header">
+      <div>
+        <p class="section-subtitle fade-in">Boutique</p>
+        <h2 class="section-title fade-in">Nos Produits</h2>
+        <div class="divider fade-in"></div>
+      </div>
+      <div class="products-header-action">
+        <button class="btn btn-green" id="toggleFormBtn">➕ Ajouter un produit</button>
+      </div>
+    </div>
+
+   
+    <div class="form-panel" id="formPanel" aria-hidden="true">
+      <h3 id="formTitle">➕ Nouveau produit</h3>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="pImg">URL de l'image</label>
+          <input type="url" id="pImg" placeholder="https://…" autocomplete="off" />
+          <span class="field-error" id="pImgErr" role="alert">URL invalide ou vide.</span>
+        </div>
+        <div class="form-group">
+          <label for="pTitle">Titre du produit</label>
+          <input type="text" id="pTitle" placeholder="Ex : Huile Bio Premium" autocomplete="off" />
+          <span class="field-error" id="pTitleErr" role="alert">Titre requis.</span>
+        </div>
+        <div class="form-group">
+          <label for="pPrice">Prix (MAD)</label>
+          <input type="number" id="pPrice" placeholder="Ex : 120" min="1" step="1" />
+          <span class="field-error" id="pPriceErr" role="alert">Prix invalide (doit être &gt; 0).</span>
+        </div>
+        <div class="form-group full">
+          <label for="pDesc">Description</label>
+          <textarea id="pDesc" rows="3" placeholder="Description courte du produit…"></textarea>
+          <span class="field-error" id="pDescErr" role="alert">Description requise.</span>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-green" id="submitProductBtn">Ajouter</button>
+        <button class="btn btn-outline" id="cancelFormBtn">Annuler</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="nav-logo"><img src="logozay.png"  alt="ZayFBS Logo"</div>
+        <div class="footer-slogan">« La nature dans chaque goutte »</div>
+        <div class="footer-loc">📍 Fquih Ben Saleh, Béni Mellal-Khénifra, Maroc</div>
+        <div class="footer-contact">
+          ✉️ <a href="mailto:contact@zayfbs.ma">contact@zayfbs.ma</a>
+          &nbsp;|&nbsp;
+          📞 +212 6XX-XXXXXX
+        </div>
+      </div>
+      <div class="footer-copy">
+        &copy; 2025 ZayFBS.<br>Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="modal-overlay" id="cartModal" role="dialog" aria-modal="true" aria-label="Panier">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2 class="cart-title">🛒 Mon Panier</h2>
+        <button class="close-btn" id="closeCartBtn" aria-label="Fermer le panier">✕</button>
+      </div>
+      <div id="cartContent"></div>
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-total-line">
+          <span>Total</span>
+          <span class="total-amount" id="cartTotal">0 MAD</span>
+        </div>
+        <div class="cart-btns">
+          <button class="btn btn-green" id="checkoutBtn">Passer commande 🎉</button>
+          <button class="btn btn-outline" id="clearCartBtn">Vider le panier 🗑️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

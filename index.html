@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZayFBS – L'Or Vert de Fquih Ben Saleh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ 
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="logozay.png"  alt="ZayFBS Logo"></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active" data-section="accueil">Accueil</a></li>
+        <li><a href="produits.html" class="nav-link" data-section="produits">Nos Produits</a></li>
+        <li><a href="fermes.html" class="nav-link" data-section="fermes">Nos Terres</a></li>
+        <li><a href="contact.html" class="nav-link" data-section="contact">Contactez-Nous</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="cart-btn" id="cartBtn" aria-label="Voir le panier">
+          🛒
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <section id="accueil">
+    <div class="hero-content fade-in">
+      <div class="hero-badge">🌿 Récolte Artisanale · Maroc</div>
+      <h1 class="hero-title">L'Or Vert de<br><em>Fquih Ben Saleh</em></h1>
+      <p class="hero-sub">
+        Une huile d'olive extra vierge d'exception, née des terroirs fertiles de
+        la région de Béni Mellal-Khénifra. Pressée à froid, authentique, naturelle.
+      </p>
+      <div class="hero-btns">
+        <a href="produits.html" class="btn btn-primary">Découvrir nos produits ↓</a>
+        <a href="contact.html" class="btn btn-ghost">Nous contacter</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Défiler</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+
+  <section id="fermes">
+    <div class="farms-inner">
+      <p class="section-subtitle fade-in">Nos Terres</p>
+      <h2 class="section-title fade-in">Nos Fermes Partenaires</h2>
+      <div class="divider fade-in"></div>
+      <div class="farms-grid" id="farmsGrid"></div>
+    </div>
+  </section>
+
+ 
+  <section class="section" id="certifications">
+    <p class="section-subtitle fade-in">Garanties &amp; Labels</p>
+    <h2 class="section-title fade-in">Nos Certifications</h2>
+    <div class="divider fade-in"></div>
+    <div class="certs-grid" id="certsGrid"></div>
+  </section>
+
+ 
+  <section id="processus">
+    <div class="process-inner">
+      <p class="section-subtitle fade-in">Du verger à la bouteille</p>
+      <h2 class="section-title fade-in">Notre Processus de Production</h2>
+      <div class="divider fade-in"></div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+
+  <section class="section" id="produits">
+    <div class="products-header">
+      <div>
+        <p class="section-subtitle fade-in">Boutique</p>
+        <h2 class="section-title fade-in">Nos Produits</h2>
+        <div class="divider fade-in"></div>
+      </div>
+      <div class="products-header-action">
+        <button class="btn btn-green" id="toggleFormBtn">➕ Ajouter un produit</button>
+      </div>
+    </div>
+
+    
+    <div class="form-panel" id="formPanel" aria-hidden="true">
+      <h3 id="formTitle">➕ Nouveau produit</h3>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="pImg">URL de l'image</label>
+          <input type="url" id="pImg" placeholder="https://…" autocomplete="off" />
+          <span class="field-error" id="pImgErr" role="alert">URL invalide ou vide.</span>
+        </div>
+        <div class="form-group">
+          <label for="pTitle">Titre du produit</label>
+          <input type="text" id="pTitle" placeholder="Ex : Huile Bio Premium" autocomplete="off" />
+          <span class="field-error" id="pTitleErr" role="alert">Titre requis.</span>
+        </div>
+        <div class="form-group">
+          <label for="pPrice">Prix (MAD)</label>
+          <input type="number" id="pPrice" placeholder="Ex : 120" min="1" step="1" />
+          <span class="field-error" id="pPriceErr" role="alert">Prix invalide (doit être &gt; 0).</span>
+        </div>
+        <div class="form-group full">
+          <label for="pDesc">Description</label>
+          <textarea id="pDesc" rows="3" placeholder="Description courte du produit…"></textarea>
+          <span class="field-error" id="pDescErr" role="alert">Description requise.</span>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-green" id="submitProductBtn">Ajouter</button>
+        <button class="btn btn-outline" id="cancelFormBtn">Annuler</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-subtitle fade-in">Parlons-nous</p>
+      <h2 class="section-title fade-in">Contactez-Nous</h2>
+      <div class="divider fade-in"></div>
+
+      <div class="contact-layout">
+        <!-- Formulaire -->
+        <div class="contact-form-wrap fade-in">
+          <div class="contact-field" id="cf-name">
+            <label for="cName">Nom complet</label>
+            <input type="text" id="cName" placeholder="Votre nom" autocomplete="name" />
+            <span class="contact-err" id="cNameErr" role="alert">Le nom doit contenir au moins 3 caractères.</span>
+          </div>
+          <div class="contact-field" id="cf-email">
+            <label for="cEmail">Adresse e-mail</label>
+            <input type="email" id="cEmail" placeholder="vous@exemple.com" autocomplete="email" />
+            <span class="contact-err" id="cEmailErr" role="alert">Veuillez entrer un e-mail valide.</span>
+          </div>
+          <div class="contact-field" id="cf-msg">
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" rows="5" placeholder="Votre message…"></textarea>
+            <span class="contact-err" id="cMsgErr" role="alert">Le message doit contenir au moins 20 caractères.</span>
+          </div>
+          <div class="contact-actions">
+            <button class="btn btn-green" id="sendBtn" disabled>Envoyer ✉️</button>
+            <button class="btn btn-outline" id="resetContactBtn">Réinitialiser</button>
+          </div>
+          <div class="contact-success" id="contactSuccess" role="status" aria-live="polite">
+            ✅ Votre message a été envoyé avec succès !<br>
+            <small>Nous vous répondrons dans les plus brefs délais.</small>
+          </div>
+        </div>
+
+      
+        <div class="contact-info fade-in">
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Adresse</div>
+              <div class="info-value">Fquih Ben Saleh, Béni Mellal-Khénifra, Maroc</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">✉️</div>
+            <div>
+              <div class="info-label">E-mail</div>
+              <div class="info-value"><a href="mailto:contact@zayfbs.ma">contact@zayfbs.ma</a></div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Téléphone</div>
+              <div class="info-value">+212 6XX-XXXXXX</div>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <iframe
+              title="Carte Fquih Ben Saleh"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d54015.85936703199!2d-6.71670!3d32.50000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda5b16ae4d25b1d%3A0x6f88e4e29d6b2b0!2sFquih%20Ben%20Salah!5e0!3m2!1sfr!2sma!4v1699000000000"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="nav-logo"><img src="logozay.png"  alt="ZayFBS Logo"> </div>
+        <div class="footer-slogan">« La nature dans chaque goutte »</div>
+        <div class="footer-loc">📍 Fquih Ben Saleh, Béni Mellal-Khénifra, Maroc</div>
+        <div class="footer-contact">
+          ✉️ <a href="mailto:contact@zayfbs.ma">contact@zayfbs.ma</a>
+          &nbsp;|&nbsp;
+          📞 +212 6XX-XXXXXX
+        </div>
+      </div>
+      <div class="footer-copy">
+        &copy; 2025 ZayFBS.<br>Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+ 
+  <div class="modal-overlay" id="cartModal" role="dialog" aria-modal="true" aria-label="Panier">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2 class="cart-title">🛒 Mon Panier</h2>
+        <button class="close-btn" id="closeCartBtn" aria-label="Fermer le panier">✕</button>
+      </div>
+      <div id="cartContent"></div>
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-total-line">
+          <span>Total</span>
+          <span class="total-amount" id="cartTotal">0 MAD</span>
+        </div>
+        <div class="cart-btns">
+          <button class="btn btn-green" id="checkoutBtn">Passer commande 🎉</button>
+          <button class="btn btn-outline" id="clearCartBtn">Vider le panier 🗑️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
