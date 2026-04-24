@@ -631,6 +631,13 @@ ul {
   margin-bottom: 1rem;
 }
 
+.cert-icon img {
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
 .cert-title {
   font-size: 1.2rem;
   color: var(--green-dk);

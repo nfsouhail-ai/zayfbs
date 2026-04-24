@@ -1,22 +1,14 @@
-/* ════════════════════════════════════════════
-   ZAYFBS — app.js
-   Vanilla JS, no frameworks, no localStorage
-════════════════════════════════════════════ */
 
 'use strict';
 
-/* ════════════════════════════════════════════
-   DONNÉES STATIQUES
-════════════════════════════════════════════ */
 
-/** Fermes partenaires */
 const FARMS = [
   {
     name:        'Ferme El Amal',
     location:    'Oued Zem, Béni Mellal',
     description: "Une ferme familiale de trois générations, cultivant des varieties d'olives marocaines traditionnelles sur un sol riche en minéraux.",
     hectares:    42,
-    image:       'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+    image:       'a-professional-landscape-photograph-of-a_F-z5ElOaS4eAgiUW4Ol2pQ_vGrxt5VoSrCdudn9vt3Q1Q_cover_sd.jpeg',
   },
   {
     name:        'Domaine Bni Chiker',
@@ -30,11 +22,11 @@ const FARMS = [
     location:    'Kasba Tadla, Béni Mellal',
     description: "Des oliveraies longeant l'Oued Oum Er-Rbia, profitant d'une eau naturelle et d'un microclimat méditerranéen exceptionnel.",
     hectares:    38,
-    image:       'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80',
+    image:       'a-professional-photograph-of-an-expansiv_KtQmiLGKQvapcfIPAqc-pg_iWQ3-XH_TDCFarMK-fOxkQ_sd.jpeg',
   },
 ];
 
-/** Certifications */
+
 const CERTS = [
   {
     icon:  '🌿',
@@ -53,7 +45,7 @@ const CERTS = [
   },
 ];
 
-/** Étapes du processus */
+
 const STEPS = [
   { icon: '🫒', title: 'Récolte à la main',  desc: 'Cueillette manuelle au moment optimal de maturité pour préserver les arômes.' },
   { icon: '🚿', title: 'Tri & Lavage',        desc: 'Sélection rigoureuse des olives et lavage à l\'eau pure avant extraction.' },
@@ -61,70 +53,66 @@ const STEPS = [
   { icon: '🍶', title: 'Mise en bouteille',   desc: 'Conditionnement sous atmosphère protégée pour garantir la fraîcheur.' },
 ];
 
-/* ════════════════════════════════════════════
-   ÉTAT DE L'APPLICATION
-════════════════════════════════════════════ */
 
-/** Catalogue produits (CRUD en mémoire) */
 let products = [
   {
-    id:          1,
-    title:       'Huile Extra Vierge Classique',
-    price:       89,
-    description: 'Pressée à froid, saveur douce et fruitée.',
-    image:       'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400&q=80',
+    id: 1,
+    title: 'ZAYFBS – Huile d’Olive Extra Vierge “Tradition Atlas”',
+    price: 89,
+    description: 'Pressée à froid à partir d’olives soigneusement sélectionnées des montagnes de l’Atlas.',
+    image: 'ultra-realistic-product-photography-of-a_8EiAU9KvSBi6fDvF8_cteg_jCmldbEJSr-4yKJGMzKWNQ_sd.jpeg'
   },
   {
-    id:          2,
-    title:       'Huile Bio Premium',
-    price:       129,
-    description: 'Certifiée bio, arômes intenses et naturels.',
-    image:       'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80',
+    id: 2,
+    title: 'ZAYFBS – Huile d’Olive Bio “Réserve Nature”',
+    price: 129,
+    description: 'Huile certifiée biologique, extraite artisanalement.',
+    image: 'a-high-end-product-photography-shot-of-a_f3GSYRMXTDuhQLEyt3_SOw_GsSbbYxKTOGgxyvQbNxbuA_sd.jpeg'
   },
   {
-    id:          3,
-    title:       'Huile Infusée au Citron',
-    price:       105,
-    description: 'Mélange subtil d\'olive et citron du Maroc.',
-    image:       'https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=400&q=80',
+    id: 3,
+    title: 'ZAYFBS – Huile d’Olive Infusée “Citron Fraîcheur”',
+    price: 105,
+    description: 'Infusion naturelle de citron marocain.',
+    image: '3.jpeg'
   },
   {
-    id:          4,
-    title:       'Huile Douce & Légère',
-    price:       75,
-    description: 'Idéale pour la cuisine quotidienne.',
-    image:       'https://images.unsplash.com/photo-1622021142947-da7dedc7c39a?w=400&q=80',
-  },
+    id: 4,
+    title: 'ZAYFBS – Huile d’Olive “Douceur Quotidienne”',
+    price: 75,
+    description: 'Huile légère et douce pour usage quotidien.',
+    image: '4.jpeg'
+  }
 ];
 
-/** Panier : [{ productId, title, price, image, quantity }] */
+
+
+
 let cart = [];
 
-/** ID du produit en cours d'édition (null = mode création) */
+
 let editingId = null;
 
-/** État de validation du formulaire contact */
+
 const contactState = { name: false, email: false, msg: false };
 
-/** Référence au timeout du toast */
+
 let toastTimer = null;
 
-/* ════════════════════════════════════════════
-   UTILITAIRES
-════════════════════════════════════════════ */
 
-/** Génère un identifiant unique basé sur le timestamp */
+
+
 function generateId() {
   return Date.now();
 }
 
-/** Échappe les caractères HTML pour éviter les injections XSS */
+
 function escapeHtml(str) {
   const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   return String(str).replace(/[&<>"']/g, ch => map[ch]);
 }
 
-/** Affiche un toast de notification */
+
 function showToast(msg) {
   const toast = document.getElementById('toast');
   toast.textContent = msg;
@@ -133,7 +121,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
-/** Déclenche les animations fade-in pour les éléments dans le viewport */
+
 function observeFadeIn() {
   document.querySelectorAll('.fade-in:not(.visible)').forEach(el => {
     if (el.getBoundingClientRect().top < window.innerHeight - 60) {
@@ -142,11 +130,7 @@ function observeFadeIn() {
   });
 }
 
-/* ════════════════════════════════════════════
-   RENDU SECTIONS STATIQUES
-════════════════════════════════════════════ */
 
-/** Construit et insère les cartes de fermes */
 function renderFarms() {
   const grid = document.getElementById('farmsGrid');
   grid.innerHTML = FARMS.map(f => `
@@ -168,18 +152,20 @@ function renderFarms() {
   `).join('');
 }
 
-/** Construit et insère les cartes de certifications */
+
 function renderCerts() {
   document.getElementById('certsGrid').innerHTML = CERTS.map(c => `
     <div class="cert-card fade-in">
-      <div class="cert-icon">${c.icon}</div>
+      <div class="cert-icon">
+        ${c.img ? `<img src="${escapeHtml(c.img)}" alt="${escapeHtml(c.title)}">` : c.icon}
+      </div>
       <h3 class="cert-title">${escapeHtml(c.title)}</h3>
       <p class="cert-desc">${escapeHtml(c.desc)}</p>
     </div>
   `).join('');
 }
 
-/** Construit et insère les étapes de la timeline */
+
 function renderTimeline() {
   document.getElementById('timeline').innerHTML = STEPS.map(s => `
     <div class="step fade-in">
@@ -190,11 +176,9 @@ function renderTimeline() {
   `).join('');
 }
 
-/* ════════════════════════════════════════════
-   CRUD PRODUITS
-════════════════════════════════════════════ */
 
-/** Vide et recrée toutes les cartes produit dans la grille */
+
+
 function renderProducts() {
   const grid = document.getElementById('productsGrid');
 
@@ -232,7 +216,7 @@ function renderProducts() {
   observeFadeIn();
 }
 
-/** Affiche ou masque le panneau formulaire */
+
 function toggleForm() {
   const panel = document.getElementById('formPanel');
   const isOpen = panel.classList.contains('open');
@@ -250,7 +234,7 @@ function toggleForm() {
   }
 }
 
-/** Ferme et réinitialise le panneau formulaire */
+
 function closeForm() {
   const panel = document.getElementById('formPanel');
   panel.classList.remove('open');
@@ -259,7 +243,7 @@ function closeForm() {
   clearFormFields();
 }
 
-/** Vide les champs du formulaire produit et retire les erreurs */
+
 function clearFormFields() {
   ['pImg', 'pTitle', 'pDesc', 'pPrice'].forEach(id => {
     document.getElementById(id).value = '';
@@ -269,14 +253,14 @@ function clearFormFields() {
   });
 }
 
-/** Valide les champs du formulaire produit ; retourne true si tout est valide */
+
 function validateProductForm() {
   const img   = document.getElementById('pImg').value.trim();
   const title = document.getElementById('pTitle').value.trim();
   const desc  = document.getElementById('pDesc').value.trim();
   const price = parseFloat(document.getElementById('pPrice').value);
 
-  const imgOk   = img.startsWith('http://') || img.startsWith('https://');
+  const imgOk   = img.startsWith('http://') || img.startsWith('https://') || img.endsWith('.jpeg') || img.endsWith('.jpg') || img.endsWith('.png') || img.endsWith('.webp');
   const titleOk = title.length > 0;
   const descOk  = desc.length > 0;
   const priceOk = !isNaN(price) && price > 0;
@@ -289,7 +273,7 @@ function validateProductForm() {
   return imgOk && titleOk && descOk && priceOk;
 }
 
-/** Lit les champs et soumet le formulaire (création ou mise à jour) */
+
 function submitProduct() {
   if (!validateProductForm()) return;
 
@@ -308,21 +292,21 @@ function submitProduct() {
   closeForm();
 }
 
-/** CREATE — ajoute un produit au tableau et re-rend la grille */
+
 function addProduct(data) {
   products.push({ id: generateId(), ...data });
   renderProducts();
   showToast('✅ Produit ajouté avec succès !');
 }
 
-/** UPDATE — modifie les champs d'un produit existant et met à jour le panier si besoin */
+
 function updateProduct(id, data) {
   const idx = products.findIndex(p => p.id === id);
   if (idx === -1) return;
 
   products[idx] = { ...products[idx], ...data };
 
-  // Synchroniser le panier si le produit s'y trouve
+  
   const cartItem = cart.find(c => c.productId === id);
   if (cartItem) {
     cartItem.title = data.title;
@@ -335,7 +319,7 @@ function updateProduct(id, data) {
   showToast('✏️ Produit modifié avec succès !');
 }
 
-/** DELETE — supprime un produit après confirmation et nettoie le panier */
+
 function deleteProduct(id) {
   if (!window.confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) return;
 
@@ -347,7 +331,7 @@ function deleteProduct(id) {
   showToast('🗑️ Produit supprimé.');
 }
 
-/** Pré-remplit le formulaire en mode édition et l'ouvre */
+
 function startEdit(id) {
   const p = products.find(p => p.id === id);
   if (!p) return;
@@ -366,11 +350,7 @@ function startEdit(id) {
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/* ════════════════════════════════════════════
-   PANIER
-════════════════════════════════════════════ */
 
-/** Ajoute un produit au panier ou incrémente sa quantité */
 function addToCart(productId) {
   const product = products.find(p => p.id === productId);
   if (!product) return;
@@ -392,7 +372,7 @@ function addToCart(productId) {
   showToast(`🛒 "${product.title}" ajouté au panier !`);
 }
 
-/** Met à jour le badge numérique sur l'icône panier */
+
 function updateCartBadge() {
   const total = cart.reduce((sum, c) => sum + c.quantity, 0);
   const badge = document.getElementById('cartBadge');
@@ -400,7 +380,7 @@ function updateCartBadge() {
   badge.classList.toggle('show', total > 0);
 }
 
-/** Modifie la quantité d'un article (delta = +1 ou -1) */
+
 function changeQty(productId, delta) {
   const item = cart.find(c => c.productId === productId);
   if (!item) return;
@@ -414,14 +394,14 @@ function changeQty(productId, delta) {
   renderCart();
 }
 
-/** Retire complètement un article du panier */
+
 function removeFromCart(productId) {
   cart = cart.filter(c => c.productId !== productId);
   updateCartBadge();
   renderCart();
 }
 
-/** Vide le panier entier après confirmation */
+
 function clearCart() {
   if (!window.confirm('Êtes-vous sûr de vouloir vider le panier ?')) return;
   cart = [];
@@ -430,7 +410,7 @@ function clearCart() {
   showToast('🗑️ Panier vidé.');
 }
 
-/** Simule la validation de commande */
+
 function checkout() {
   const total = cart.reduce((sum, c) => sum + c.price * c.quantity, 0);
   window.alert(
@@ -442,7 +422,7 @@ function checkout() {
   closeCart();
 }
 
-/** Reconstruit le contenu du panneau panier */
+
 function renderCart() {
   const content = document.getElementById('cartContent');
   const footer  = document.getElementById('cartFooter');
@@ -485,24 +465,19 @@ function renderCart() {
   footer.classList.add('visible');
 }
 
-/** Ouvre la modale panier */
+
 function openCart() {
   renderCart();
   document.getElementById('cartModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
-/** Ferme la modale panier */
+
 function closeCart() {
   document.getElementById('cartModal').classList.remove('open');
   document.body.style.overflow = '';
 }
 
-/* ════════════════════════════════════════════
-   FORMULAIRE CONTACT
-════════════════════════════════════════════ */
-
-/** Valide un champ du formulaire contact et met à jour son état visuel */
 function validateContact(field) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   let isValid = false;
@@ -522,7 +497,7 @@ function validateContact(field) {
   updateSendBtn();
 }
 
-/** Applique les classes valid/invalid et affiche/cache le message d'erreur */
+
 function setContactFieldState(fieldId, errId, isValid) {
   const wrapper = document.getElementById(fieldId);
   wrapper.classList.toggle('valid',   isValid);
@@ -530,13 +505,13 @@ function setContactFieldState(fieldId, errId, isValid) {
   document.getElementById(errId).classList.toggle('show', !isValid);
 }
 
-/** Active ou désactive le bouton Envoyer selon la validité globale */
+
 function updateSendBtn() {
   document.getElementById('sendBtn').disabled =
     !(contactState.name && contactState.email && contactState.msg);
 }
 
-/** Soumet le formulaire contact et affiche le message de succès */
+
 function submitContact() {
   if (!(contactState.name && contactState.email && contactState.msg)) return;
   document.getElementById('contactSuccess').classList.add('show');
@@ -544,7 +519,7 @@ function submitContact() {
   showToast('✉️ Message envoyé avec succès !');
 }
 
-/** Vide les champs contact et retire les états de validation */
+
 function resetContactFields() {
   ['cName', 'cEmail', 'cMsg'].forEach(id => {
     document.getElementById(id).value = '';
@@ -561,17 +536,13 @@ function resetContactFields() {
   updateSendBtn();
 }
 
-/** Réinitialise le formulaire contact complet (champs + message de succès) */
+
 function resetContact() {
   resetContactFields();
   document.getElementById('contactSuccess').classList.remove('show');
 }
 
-/* ════════════════════════════════════════════
-   NAVBAR — scroll & lien actif
-════════════════════════════════════════════ */
 
-/** Met en surbrillance le lien correspondant à la section visible */
 function updateActiveNav() {
   const ids = ['accueil', 'produits', 'contact'];
   let current = 'accueil';
@@ -586,11 +557,9 @@ function updateActiveNav() {
   });
 }
 
-/* ════════════════════════════════════════════
-   DÉLÉGATION D'ÉVÉNEMENTS (grid produits)
-════════════════════════════════════════════ */
 
-/** Gère les clics dans la grille produits via délégation */
+
+
 function handleProductsGridClick(e) {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
@@ -603,7 +572,7 @@ function handleProductsGridClick(e) {
   if (action === 'delete')      deleteProduct(id);
 }
 
-/** Gère les clics dans le panneau panier via délégation */
+
 function handleCartPanelClick(e) {
   const btn = e.target.closest('[data-cart-action]');
   if (!btn) return;
@@ -616,22 +585,20 @@ function handleCartPanelClick(e) {
   if (action === 'remove')   removeFromCart(id);
 }
 
-/* ════════════════════════════════════════════
-   INITIALISATION
-════════════════════════════════════════════ */
+
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* --- Rendu sections statiques (conditionnel) --- */
+ 
   if (document.getElementById('farmsGrid')) renderFarms();
   if (document.getElementById('certsGrid')) renderCerts();
   if (document.getElementById('timeline')) renderTimeline();
   if (document.getElementById('productsGrid')) renderProducts();
 
-  /* --- Animations initiales --- */
+  
   setTimeout(observeFadeIn, 100);
 
-  /* --- Navbar scroll & lien actif --- */
+  
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
     updateActiveNav();
@@ -640,7 +607,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('resize', observeFadeIn, { passive: true });
 
-  /* --- Hamburger menu mobile --- */
+  
   const hamburger = document.getElementById('hamburger');
   const navLinks  = document.getElementById('navLinks');
 
@@ -658,21 +625,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* --- Panier (navbar) --- */
+  
   document.getElementById('cartBtn').addEventListener('click', openCart);
   document.getElementById('closeCartBtn').addEventListener('click', closeCart);
   document.getElementById('checkoutBtn').addEventListener('click', checkout);
   document.getElementById('clearCartBtn').addEventListener('click', clearCart);
 
-  /* Fermer la modale en cliquant l'overlay */
+  
   document.getElementById('cartModal').addEventListener('click', e => {
     if (e.target === e.currentTarget) closeCart();
   });
 
-  /* Délégation clics panier */
+  
   document.getElementById('cartContent').addEventListener('click', handleCartPanelClick);
 
-  /* --- Formulaire produit (conditionnel) --- */
+  
   const toggleFormBtn = document.getElementById('toggleFormBtn');
   if (toggleFormBtn) toggleFormBtn.addEventListener('click', toggleForm);
 
@@ -685,12 +652,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const productsGrid = document.getElementById('productsGrid');
   if (productsGrid) productsGrid.addEventListener('click', handleProductsGridClick);
 
-  /* --- Formulaire contact (conditionnel) --- */
+  
   const cNameField  = document.getElementById('cf-name');
   const cEmailField = document.getElementById('cf-email');
   const cMsgField   = document.getElementById('cf-msg');
 
-  if (!cNameField || !cEmailField || !cMsgField) return; // Skip contact init if no form
+  if (!cNameField || !cEmailField || !cMsgField) return; 
 
   const cName  = document.getElementById('cName');
   const cEmail = document.getElementById('cEmail');
@@ -708,7 +675,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('sendBtn').addEventListener('click', submitContact);
   document.getElementById('resetContactBtn').addEventListener('click', resetContact);
 
-  /* Fermer le panier avec Échap */
+  
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && document.getElementById('cartModal').classList.contains('open')) {
       closeCart();
